@@ -47,3 +47,19 @@ class Maintenance(ModelSQL, ModelView):
     @staticmethod
     def default_state():
         return 'planned'
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.party:
+            parts.append(self.party.rec_name)
+        if self.category:
+            parts.append(self.category.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('party.rec_name', *clause[1:]),
+            ('category.rec_name', *clause[1:]),
+            ]
