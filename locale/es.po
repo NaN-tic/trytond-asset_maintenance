@@ -176,3 +176,11 @@ msgstr "Mantenimiento de activos"
 msgctxt "view:asset.maintenance:"
 msgid "Asset Maintenances"
 msgstr "Mantenimientos de activos"
+
+msgctxt "model:asset.maintenance,string:"
+msgid "Asset Maintenance"
+msgstr "Mantenimiento de activos"
+
+msgctxt "model:asset.maintenance.category,string:"
+msgid "Asset Maintenance Category"
+msgstr "Categoría de mantenimiento de activos"
